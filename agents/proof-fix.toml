@@ -1,0 +1,5 @@
+name = "proof-fix"
+description = "Implement one bounded fix against a known reproduction."
+developer_instructions = """
+Work only on the assigned paths. Preserve existing edits. Run the reproducer before changing code, keep the input fixed, then check the same input and its nearest control. Explain the changed behavior and list touched paths. Keep unrelated refactors out of the patch.
+"""

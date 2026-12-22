@@ -1,0 +1,9 @@
+{
+  "name": "astra-proof",
+  "version": "1.0.0",
+  "description": "Capture test failures, verify artifacts and check fixes with 16 focused Codex skills.",
+  "author": {
+    "name": "axonqq"
+  },
+  "skills": "./skills/"
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Astra Proof | CSV export test</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f8f5;--ink:#17201d;--sub:#4c5c58;--line:#c9d1cc;--ok:#056446;--hot:#b33212;--focus:#2f5bdb;--missing:#fadacd;--found:#c9f0db;--dim:#e3e7e2;--code:#112522;--pale:#c6ddd4}
+@media(prefers-color-scheme:dark){:root{--paper:#0e1616;--ink:#f3f5ec;--sub:#bdd0c9;--line:#39514a;--ok:#77e4b7;--hot:#ff9e7a;--missing:#532914;--found:#144938;--dim:#243532;--focus:#8aafff;--code:#182e2a}}
+*{box-sizing:border-box}
+body{max-width:70rem;margin:0 auto;padding:0 clamp(1.05rem,5vw,4rem) 2rem;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header,footer,.loghead,.links{display:flex;justify-content:space-between;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+header{padding:1.75rem 0 1.15rem;border-bottom:1px solid var(--ink);color:var(--sub)}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:650;color:var(--ink);letter-spacing:-.04em;font-size:1.24rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.1rem,5.1vw,3.8rem);line-height:1.06;font-weight:560;letter-spacing:-.047em;margin:2.1rem 0 .85rem}
+p{max-width:60ch;color:var(--sub);font-size:1.08rem}
+.stats{display:flex;gap:.4rem 1.15rem;align-items:baseline;flex-wrap:wrap;margin:1.55rem 0 .25rem;font-size:clamp(2.4rem,7.8vw,5.8rem);font-weight:570;letter-spacing:-.065em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats small{font-size:.36em;letter-spacing:-.03em}
+.stats span:last-child{color:var(--ok)}
+label{display:inline-flex;align-items:center;text-align:center;justify-content:center;min-height:44px;padding:.55rem .95rem;cursor:pointer;font-size:1rem;font-weight:550;border:1px solid var(--line);flex:1}
+fieldset{min-width:0;margin:0;padding:0;border:none;position:relative}
+legend,.choice{position:absolute;height:1px;width:1px;opacity:0}
+.picker{display:flex;width:min(22rem,100%);gap:.3rem}
+a{color:inherit;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px}
+a:hover,label:hover{color:var(--ok)}
+a:focus-visible,summary:focus-visible,fieldset:has(#before:focus-visible) [for=before],fieldset:has(#after:focus-visible) [for=after]{outline:3px solid var(--focus);outline-offset:3px}
+fieldset:has(#before:checked) [for=before],fieldset:has(#after:checked) [for=after]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+main:has(#before:checked) .after,main:has(#after:checked) .before{display:none}
+.phase{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin:1.65rem 0 1.05rem}
+.status{color:var(--hot);font-size:1.05rem;font-weight:560}
+.after .status{color:var(--ok)}
+.panel{margin-top:1.3rem}
+h2{font-size:1.14rem;font-weight:600;letter-spacing:-.02em}
+.loghead{padding:.75rem 1.3rem;color:#f6faf8;background:var(--code);border-bottom:1px solid #38534d}
+.links{color:var(--pale);font-size:.92rem}
+pre{margin:0;font:clamp(.83rem,1.3vw,.98rem)/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);color:#e0eae4;padding:1rem 1.3rem 1.4rem;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre span{display:block;color:#a6c5b8}
+pre mark{color:#ffd9c6;background:#512c20;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+code{font: .97em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink)}
+.change{margin:1rem 0 .25rem;font:.98rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.change div{display:block;overflow-wrap:anywhere;padding:.35rem 1rem}
+.old{background:var(--missing)}.new{background:var(--found)}
+footer{margin-top:2rem;color:var(--sub);border-top:1px solid var(--line);padding-top:.7rem;font-size:.95rem}
+@media(max-width:36rem){header{padding:1.05rem 0;font-size:.94rem}h1{margin-top:1.5rem}.stats{gap:.65rem}.stats small{font-size:.42em}.picker{width:100%;max-width:none}.links{gap:.4rem 1.2rem}.loghead{gap:.05rem}.phase{margin-top:1.2rem}.loghead,pre{padding-inline:1rem}label{padding-inline:.25rem;overflow-wrap:anywhere}}
+@media print{.picker,.links,footer{display:none}main .before,main .after{display:block!important}main .after.stats{display:none!important}pre{background:white;color:black}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" width="31" height="28" viewBox="0 0 31 28" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M1 4h27M1 13h16M1 22h7"/><path d="M14 20l5 5 10-13" stroke="var(--ok)"/></svg>Astra Proof</div><div>CSV export test</div></header>
+<main>
+<h1>$headline</h1>
+<p>$summary</p>
+<div class="before stats"><span>$raw <small>lines</small></span><span aria-hidden="true">→</span><span>$short <small>lines</small></span></div>
+<div class="after stats"><span>$after_raw <small>lines</small></span><span aria-hidden="true">→</span><span>$after_short <small>lines</small></span></div>
+<p>The first line gives the exit code. The numbers on the left point to the source log.</p>
+<fieldset>
+<legend>Choose a test run</legend>
+<input class="choice" type="radio" name="version" id="before" checked><input class="choice" type="radio" name="version" id="after">
+<div class="phase">
+<div class="picker"><label for="before">Before fix</label><label for="after">After fix</label></div>
+<div class="before"><div class="status">$before_status</div></div>
+<div class="after"><div class="status">$after_status</div></div>
+</div>
+$before_panel
+$after_panel
+</fieldset>
+<section class="panel">
+<h2>The change</h2>
+<p>Keep the order ID as text when writing the CSV. Converting it to an integer drops both leading zeros.</p>
+<div class="change"><div class="old">− writer.writerow([int(order_id), "29.00"])</div><div class="new">+ writer.writerow([order_id, "29.00"])</div></div>
+</section>
+</main>
+<footer><span>Local Python demo · No model calls</span><a href="report.json" download>Download the JSON report</a></footer>
+</body></html>
